@@ -18,13 +18,7 @@
 
   <name>LRA tests: Quarkus</name>
 
-  <modules>
-    <module>context</module>
-  </modules>
-
   <properties>
-    <!-- keep smallrye-config version aligned with the quarkus bom -->
-    <version.io.smallrye.smallrye-config>3.17.2</version.io.smallrye.smallrye-config>
     <version.quarkus>4.0.1</version.quarkus>
   </properties>
   <dependencyManagement>
@@ -50,5 +44,22 @@
       </exclusions>
     </dependency>
   </dependencies>
+
+  <profiles>
+    <profile>
+      <!-- Quarkus 4 requires at least JDK 21 (and the quarkus-maven-plugin jar declares
+           it in its manifest and Maven enforces it when the plugin is loaded - this happens
+           before any skip property (e.g. skipTests) is read. Therefore to stop the build
+           from failing on older JDKs remove the context module (which uses that quarkus plugin).
+           -->
+      <id>quarkus-context</id>
+      <activation>
+        <jdk>[21,)</jdk>
+      </activation>
+      <modules>
+        <module>context</module>
+      </modules>
+    </profile>
+  </profiles>
 
 </project>

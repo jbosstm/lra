@@ -9,7 +9,7 @@ toc::[]
 
 == Prerequisites
 
-* JDK 17 or later
+* JDK 17 or later (the quarkus test module is skipped if the the JDK is less than 21)
 * Maven (version 3.9.x recommended or use the included Maven Wrapper ./mvnw)
 
 == Building the Project

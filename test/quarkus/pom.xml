@@ -19,7 +19,7 @@
   <name>LRA tests: Quarkus</name>
 
   <properties>
-    <version.quarkus>4.0.2</version.quarkus>
+    <version.quarkus>4.0.2.1</version.quarkus>
   </properties>
   <dependencyManagement>
     <dependencies>

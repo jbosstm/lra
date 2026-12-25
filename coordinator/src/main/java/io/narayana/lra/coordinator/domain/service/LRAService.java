@@ -94,7 +94,7 @@ public class LRAService {
         return lra.getLRAData();
     }
 
-    public synchronized ReentrantLock lockTransaction(URI lraId) {
+    public ReentrantLock lockTransaction(URI lraId) {
         ReentrantLock lock = locks.computeIfAbsent(lraId, k -> new ReentrantLock());
 
         lock.lock();
@@ -102,13 +102,13 @@ public class LRAService {
         return lock;
     }
 
-    public synchronized ReentrantLock tryLockTransaction(URI lraId) {
+    public ReentrantLock tryLockTransaction(URI lraId) {
         ReentrantLock lock = locks.computeIfAbsent(lraId, k -> new ReentrantLock());
 
         return lock.tryLock() ? lock : null;
     }
 
-    public synchronized ReentrantLock tryTimedLockTransaction(URI lraId, long timeout) {
+    public ReentrantLock tryTimedLockTransaction(URI lraId, long timeout) {
         ReentrantLock lock = locks.computeIfAbsent(lraId, k -> new ReentrantLock());
 
         try {
@@ -262,7 +262,7 @@ public class LRAService {
         return null;
     }
 
-    public synchronized LongRunningAction startLRA(String baseUri, URI parentLRA, String clientId, Long timelimit) {
+    public LongRunningAction startLRA(String baseUri, URI parentLRA, String clientId, Long timelimit) {
         LongRunningAction lra;
         int status;
 
